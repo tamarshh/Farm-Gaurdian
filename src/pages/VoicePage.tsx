@@ -13,14 +13,18 @@ const VoicePage: React.FC = () => {
 
   const handleTranscription = (text: string) => {
     setTranscription(text);
-    // Here you would typically send the transcription to your AI service
-    // For now, we'll simulate a response
-    if (text.toLowerCase().includes('disease')) {
-      setResponse('I can help you identify crop diseases! Please describe the symptoms you\'re seeing or upload a photo of the affected crop.');
-    } else if (text.toLowerCase().includes('price')) {
-      setResponse('I can show you current market prices! Which crop are you interested in selling?');
+    
+    // Enhanced demo responses for presentation
+    if (text.toLowerCase().includes('disease') || text.toLowerCase().includes('problem') || text.toLowerCase().includes('sick')) {
+      setResponse('🔬 Demo Response: I detected you\'re asking about crop diseases. In the full system, this would connect to our AI disease detection model. For now, try our camera feature to see the disease detection demo!');
+    } else if (text.toLowerCase().includes('price') || text.toLowerCase().includes('market') || text.toLowerCase().includes('sell')) {
+      setResponse('📊 Demo Response: I heard your market price inquiry. In production, this would provide real-time mandi prices. Check out our Markets section to see current price demonstrations!');
+    } else if (text.toLowerCase().includes('weather') || text.toLowerCase().includes('rain') || text.toLowerCase().includes('water')) {
+      setResponse('🌦️ Demo Response: Weather-related query detected. The full system would integrate with meteorological APIs to provide farming weather advice and irrigation recommendations.');
+    } else if (text.toLowerCase().includes('fertilizer') || text.toLowerCase().includes('nutrient')) {
+      setResponse('🌱 Demo Response: Fertilizer/nutrition query recognized. In production, this would analyze soil conditions and crop requirements to suggest optimal fertilization schedules.');
     } else if (text.length > 10) {
-      setResponse('Thank you for your question! I\'m analyzing your query and will provide recommendations shortly.');
+      setResponse('🎓 Academic Demo: Voice recognition working successfully! Your speech was: "' + text + '". In the full system, this would be processed by our agricultural AI to provide expert farming advice.');
     }
   };
 

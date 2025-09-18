@@ -3,6 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import DemoBanner from "./components/DemoBanner";
+import FloatingNav from "./components/FloatingNav";
 import Home from "./pages/Home";
 import VoicePage from "./pages/VoicePage";
 import CameraPage from "./pages/CameraPage";
@@ -17,6 +19,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <DemoBanner />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/voice" element={<VoicePage />} />
@@ -25,6 +28,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <FloatingNav />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -283,6 +283,7 @@ const CameraPage: React.FC = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [showDiagnosis, setShowDiagnosis] = useState(false);
   const [currentDiagnosis, setCurrentDiagnosis] = useState(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -296,13 +297,23 @@ const CameraPage: React.FC = () => {
   };
 
   const handleAnalyze = async (file: File) => {
-    // Simulate AI analysis
+    setIsAnalyzing(true);
+    
+    // Show analyzing toast
+    toast({
+      title: "AI Analysis Started",
+      description: "Analyzing your crop image for diseases...",
+      variant: "default",
+    });
+
+    // Simulate AI analysis with progress
     await new Promise(resolve => setTimeout(resolve, 3000));
     
     // Get random diagnosis from database
     const diagnosis = getRandomDiagnosis();
     setCurrentDiagnosis(diagnosis);
     setShowDiagnosis(true);
+    setIsAnalyzing(false);
     
     toast({
       title: "Analysis Complete",
@@ -324,6 +335,7 @@ const CameraPage: React.FC = () => {
     setCurrentDiagnosis(null);
     setSelectedImage(null);
     setImagePreview(null);
+    setIsAnalyzing(false);
   };
 
   return (
@@ -345,7 +357,43 @@ const CameraPage: React.FC = () => {
           </div>
         </div>
 
-        {!showDiagnosis ? (
+        {isAnalyzing ? (
+          <div className="text-center space-y-6">
+            <Card className="p-8 bg-gradient-to-br from-primary/5 to-success/5 border-primary/20">
+              <div className="flex flex-col items-center space-y-6">
+                <div className="relative">
+                  <div className="w-20 h-20 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-12 h-12 bg-primary/10 rounded-full"></div>
+                  </div>
+                </div>
+                
+                <div className="space-y-3 text-center">
+                  <h3 className="text-xl font-semibold text-primary">AI Analysis in Progress</h3>
+                  <p className="text-muted-foreground">
+                    Our advanced AI is analyzing your crop image for diseases and health conditions...
+                  </p>
+                  
+                  <div className="flex items-center justify-center space-x-2 text-sm text-primary">
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{animationDelay: '0.2s'}}></div>
+                  </div>
+                </div>
+
+                {imagePreview && (
+                  <div className="mt-4">
+                    <img 
+                      src={imagePreview} 
+                      alt="Analyzing..." 
+                      className="w-32 h-32 object-cover rounded-lg border-2 border-primary/20"
+                    />
+                  </div>
+                )}
+              </div>
+            </Card>
+          </div>
+        ) : !showDiagnosis ? (
           <div className="space-y-6">
             <Card className="p-6">
               <ImageUpload

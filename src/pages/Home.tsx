@@ -60,9 +60,10 @@ const Home: React.FC = () => {
           </div>
 
           <div className="mt-12 text-center">
-            <p className="text-lg opacity-90">
-              🌾 Available in Hindi, English, and regional languages
-            </p>
+            <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 border border-white/20">
+              <span className="text-lg">🌾</span>
+              <span className="text-sm font-medium">Available in Hindi, English, and regional languages</span>
+            </div>
           </div>
         </div>
       </section>
@@ -81,9 +82,9 @@ const Home: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft hover:shadow-medium transition-all">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Mic className="h-8 w-8 text-primary" />
+            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft card-hover group">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-colors">
+                <Mic className="h-8 w-8 text-primary group-hover:scale-110 transition-transform" />
               </div>
               <h3 className="text-2xl font-semibold mb-4">Voice Recognition</h3>
               <p className="text-muted-foreground leading-relaxed">
@@ -92,9 +93,9 @@ const Home: React.FC = () => {
               </p>
             </Card>
 
-            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft hover:shadow-medium transition-all">
-              <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Camera className="h-8 w-8 text-success" />
+            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft card-hover group">
+              <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-success/20 transition-colors">
+                <Camera className="h-8 w-8 text-success group-hover:scale-110 transition-transform" />
               </div>
               <h3 className="text-2xl font-semibold mb-4">Disease Detection</h3>
               <p className="text-muted-foreground leading-relaxed">
@@ -103,9 +104,9 @@ const Home: React.FC = () => {
               </p>
             </Card>
 
-            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft hover:shadow-medium transition-all">
-              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <TrendingUp className="h-8 w-8 text-accent" />
+            <Card className="p-8 text-center bg-gradient-card border-none shadow-soft card-hover group">
+              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors">
+                <TrendingUp className="h-8 w-8 text-accent group-hover:scale-110 transition-transform" />
               </div>
               <h3 className="text-2xl font-semibold mb-4">Market Prices</h3>
               <p className="text-muted-foreground leading-relaxed">
