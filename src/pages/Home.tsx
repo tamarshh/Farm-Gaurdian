@@ -125,30 +125,30 @@ const Home: React.FC = () => {
               <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
                 <Users className="h-10 w-10 text-primary" />
               </div>
-              <div className="text-4xl font-bold text-primary">
+              <div className="text-4xl font-bold text-foreground">
                 {stats.farmersHelped.toLocaleString()}+
               </div>
-              <p className="text-muted-foreground text-lg">Farmers Helped</p>
+              <p className="text-foreground/70 text-lg font-medium">Farmers Helped</p>
             </div>
 
             <div className="space-y-4">
               <div className="w-20 h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto">
                 <Leaf className="h-10 w-10 text-success" />
               </div>
-              <div className="text-4xl font-bold text-success">
+              <div className="text-4xl font-bold text-foreground">
                 {stats.diseasesDetected.toLocaleString()}+
               </div>
-              <p className="text-muted-foreground text-lg">Diseases Detected</p>
+              <p className="text-foreground/70 text-lg font-medium">Diseases Detected</p>
             </div>
 
             <div className="space-y-4">
               <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto">
                 <Award className="h-10 w-10 text-accent" />
               </div>
-              <div className="text-4xl font-bold text-accent">
+              <div className="text-4xl font-bold text-foreground">
                 {stats.accuracyRate}%
               </div>
-              <p className="text-muted-foreground text-lg">Accuracy Rate</p>
+              <p className="text-foreground/70 text-lg font-medium">Accuracy Rate</p>
             </div>
           </div>
         </div>
@@ -157,10 +157,10 @@ const Home: React.FC = () => {
       {/* CTA Section */}
       <section className="py-20 bg-gradient-primary">
         <div className="max-w-4xl mx-auto px-4 text-center text-white">
-          <h2 className="text-4xl font-bold mb-6">
+          <h2 className="text-4xl font-bold mb-6 text-black">
             Ready to Transform Your Farming?
           </h2>
-          <p className="text-xl mb-8 opacity-90">
+          <p className="text-xl mb-8 opacity-90 text-black">
             Join thousands of farmers who are already using AI to improve their harvests
           </p>
           
@@ -177,7 +177,7 @@ const Home: React.FC = () => {
               onClick={() => navigate('/camera')}
               variant="outline"
               size="xl"
-              className="min-w-48 border-white text-white hover:bg-white hover:text-primary"
+              className="min-w-48 border-white text-primary bg-white hover:bg-primary hover:text-white hover:border-primary"
             >
               Scan Your Crops
             </Button>
